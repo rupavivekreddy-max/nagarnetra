@@ -40,7 +40,9 @@ export default function OfficerDashboard() {
       }
     };
 
-    loadData();
+      loadData();
+    const timer = setInterval(loadData, 10000);
+    return () => clearInterval(timer);
   }, [user]);
 
   const handleStatusUpdate = async (

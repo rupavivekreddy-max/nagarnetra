@@ -148,6 +148,9 @@ function seedIfEmpty(db: Database.Database) {
     ["u_officer", "Ravi Teja (Roads)", "officer@nagarnetra.in", "officer", "Roads Department"],
     ["u_officer2", "Lakshmi Prasanna (Sanitation)", "sanitation@nagarnetra.in", "officer", "Sanitation Department"],
     ["u_officer3", "Suresh Varma (Electrical)", "electrical@nagarnetra.in", "officer", "Electrical Department"],
+    ["u_officer4", "Anil Kumar (Water)", "water@nagarnetra.in", "officer", "Water Department"],
+    ["u_officer5", "Priya Reddy (Drainage)", "drainage@nagarnetra.in", "officer", "Drainage Department"],
+    ["u_officer6", "Kiran Rao (Traffic)", "traffic@nagarnetra.in", "officer", "Traffic Department"],
   ];
 
   const addComplaint = db.prepare(`
@@ -190,7 +193,7 @@ function seedIfEmpty(db: Database.Database) {
       id: "c_demo04", title: "Drinking water pipe leaking",
       description: "Water pipeline is leaking continuously on the footpath and wasting a lot of drinking water.",
       category: "Water Leakage", severity: "Medium", status: "Assigned",
-      assignedTo: "u_officer", assignedToName: "Ravi Teja (Roads)", department: "Water Department",
+      assignedTo: "u_officer4", assignedToName: "Anil Kumar (Water)", department: "Water Department",
       priorityScore: 70, latitude: 17.4065, longitude: 78.4772, aiConfidence: 0.86,
       aiSummary: "Continuous water wastage from a damaged pipeline.", createdAt: daysAgo(1),
     },
@@ -217,7 +220,7 @@ function seedIfEmpty(db: Database.Database) {
     for (const c of complaints) addComplaint.run({ ...c, userId: "u_citizen" });
     db.prepare(
       `INSERT INTO notifications (id, userId, complaintId, message, read, createdAt) VALUES (?, ?, ?, ?, 0, ?)`
-    ).run(newId("n"), "u_officer", "c_demo04", "New task assigned: Drinking water pipe leaking", t);
+    ).run(newId("n"), "u_officer4", "c_demo04", "New task assigned: Drinking water pipe leaking", t);
   });
   seed();
   console.log("🗄️  NagarNetra database created with demo data at", DB_FILE);
