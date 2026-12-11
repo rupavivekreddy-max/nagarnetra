@@ -1,0 +1,15 @@
+# One-click deploy on Render (free plan).
+# Note: on the free plan the SQLite file is reset when the app restarts/redeploys,
+# and the demo data is re-created automatically. Fine for a hackathon demo.
+services:
+  - type: web
+    name: nagarnetra
+    env: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: OPENAI_API_KEY
+        sync: false

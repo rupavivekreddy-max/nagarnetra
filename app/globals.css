@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-subtle: #f1f5f9;
+  --text-muted: #64748b;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --nav-border: #e2e8f0;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+}
+
+.dark, [data-theme="dark"] {
+  --background: #07090e;
+  --foreground: #f8fafc;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+  --card-subtle: #141e33;
+  --text-muted: #94a3b8;
+  --nav-bg: rgba(7, 9, 14, 0.85);
+  --nav-border: #1e293b;
+  --input-bg: #0b0f19;
+  --input-border: #24324d;
+}
+
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100%;
+}
+
+/* Guaranteed Dark Theme overrides for elements and utility classes */
+html.dark, html[data-theme="dark"],
+body.dark, body[data-theme="dark"] {
+  background-color: #07090e !important;
+  color: #f8fafc !important;
+}
+
+html.dark body, html[data-theme="dark"] body {
+  background-color: #07090e !important;
+  color: #f8fafc !important;
+}
+
+html.dark main, html[data-theme="dark"] main,
+.dark main, [data-theme="dark"] main {
+  background-color: #07090e !important;
+  color: #f8fafc !important;
+}
+
+html.dark header, html[data-theme="dark"] header,
+.dark header, [data-theme="dark"] header {
+  background-color: rgba(7, 9, 14, 0.88) !important;
+  border-color: #1e293b !important;
+}
+
+html.dark .bg-white, html[data-theme="dark"] .bg-white,
+.dark .bg-white, [data-theme="dark"] .bg-white {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-50, html[data-theme="dark"] .bg-slate-50,
+.dark .bg-slate-50, [data-theme="dark"] .bg-slate-50 {
+  background-color: #07090e !important;
+}
+
+html.dark .bg-slate-100, html[data-theme="dark"] .bg-slate-100,
+.dark .bg-slate-100, [data-theme="dark"] .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .text-slate-900, html[data-theme="dark"] .text-slate-900,
+.dark .text-slate-900, [data-theme="dark"] .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800, html[data-theme="dark"] .text-slate-800,
+.dark .text-slate-800, [data-theme="dark"] .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700, html[data-theme="dark"] .text-slate-700,
+.dark .text-slate-700, [data-theme="dark"] .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600, html[data-theme="dark"] .text-slate-600,
+.dark .text-slate-600, [data-theme="dark"] .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-500, html[data-theme="dark"] .text-slate-500,
+.dark .text-slate-500, [data-theme="dark"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.dark .border-slate-200, html[data-theme="dark"] .border-slate-200,
+.dark .border-slate-200, [data-theme="dark"] .border-slate-200 {
+  border-color: #1e293b !important;
+}
+
+html.dark input, html[data-theme="dark"] input,
+html.dark textarea, html[data-theme="dark"] textarea,
+html.dark select, html[data-theme="dark"] select,
+.dark input, [data-theme="dark"] input,
+.dark textarea, [data-theme="dark"] textarea,
+.dark select, [data-theme="dark"] select {
+  background-color: #0b0f19 !important;
+  border-color: #24324d !important;
+  color: #f8fafc !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* Glassmorphic utilities */
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Leaflet container fix for dark/light */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.75rem;
+  z-index: 10;
+}
